@@ -1810,38 +1810,3 @@ body {
     gap: var(--space-3);
   }
 }
-/* ============================================================
-   2026-12-27 新風格：深紫夜空（終界紫 + 鮭魚粉）
-   ============================================================ */
-:root, [data-theme='light'], [data-theme='dark'] {
-  --color-bg: #12101e;
-  --color-surface: #1b1830;
-  --color-surface-2: #221e3a;
-  --color-surface-offset: #282244;
-  --color-surface-dynamic: #352d58;
-  --color-divider: #2e2850;
-  --color-border: #453b73;
-  --color-text: #ece8fb;
-  --color-text-muted: #b3aad4;
-  --color-text-faint: #7e76a6;
-  --color-text-inverse: #17142a;
-  --color-primary: #a78bfa;
-  --color-primary-hover: #c4b5fd;
-  --color-primary-active: #8b5cf6;
-  --color-primary-highlight: #322a5c;
-  --color-accent-green: #fb9a8a;
-  --color-accent-green-highlight: #4a2c3a;
-  --color-blue: #7dd3fc;
-  --color-blue-highlight: #24384a;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --shadow-md: 0 8px 28px rgba(88, 60, 220, 0.28);
-  --shadow-lg: 0 18px 48px rgba(88, 60, 220, 0.38);
-}
-body {
-  background-image:
-    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(139, 92, 246, 0.28), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 85% 110%, rgba(251, 154, 138, 0.14), transparent 70%),
-    var(--color-bg);
-}
