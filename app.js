@@ -197,7 +197,7 @@ function heroHtml() {
   return `
   <section class="hero">
     <div class="hero-media">
-      <img src="./assets/hero.png" alt="昏暗木偶劇院中的方塊世界場景" />
+      <img src="./hero.jpg" alt="雨夜中的方塊世界地圖場景，鐘塔與燈火倒映在水面上" />
     </div>
     <div class="hero-content">
       <div class="container">
