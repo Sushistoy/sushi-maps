@@ -502,7 +502,7 @@ function renderDetail(map) {
       </div>
     </div>
     <div class="facts">
-      ${factHtml('遊玩人數', I.users, map.players)}
+      ${factHtml('發布日期', I.calendar, map.date)}
       ${factHtml('支援版本', I.cube, map.version ? map.version + (map.versionNote ? '・' + map.versionNote : '') : null)}
       ${factHtml('玩法類型', I.gamepad, map.types.join('・'))}
       ${factHtml('作品狀態', I.calendar, map.releaseLabel)}
@@ -514,10 +514,7 @@ function renderDetail(map) {
         <h2 class="panel-title">${I.sparkle} 玩法說明</h2>
         <p class="detail-desc">${esc(map.short)}</p>
       </section>
-      ${map.shotVideos.length ? `<section class="panel" aria-label="觀看預告">
-        <h2 class="panel-title">${I.imageMissing} 觀看預告</h2>
-        ${shotsHtml(map)}
-      </section>` : ''}
+      ${trailerHtml(map)}
       ${
         map.youtubers.length
           ? `<section class="panel" aria-label="YouTuber 實況紀錄">
@@ -531,7 +528,6 @@ function renderDetail(map) {
         <div class="shot-empty" style="aspect-ratio:auto">${I.info}<span>還沒有實況紀錄，等你來當第一個</span></div>
       </section>`
       }
-      ${trailerHtml(map)}
     </div>
     <aside class="detail-aside">
       <section class="panel" aria-label="下載前限制">
