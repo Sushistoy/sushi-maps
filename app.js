@@ -347,14 +347,14 @@ function renderHome() {
       </div>
     </div>
 
-    <div class="home-view" id="view-trailers" role="tabpanel" aria-label="預告">
+    <div class="home-view" id="view-trailers" role="tabpanel" aria-label="預告" hidden>
       <p class="live-hint">點一下影片，直接在頁面上播放。</p>
       <div class="trailer-grid">
         ${MAPS.map(trailerCardHtml).join('')}
       </div>
     </div>
 
-    <div class="home-view" id="view-maps" role="tabpanel" aria-label="地圖" hidden>
+    <div class="home-view" id="view-maps" role="tabpanel" aria-label="地圖">
       <div class="map-grid">${list.map(cardHtml).join('')}</div>
     </div>
   </section>
