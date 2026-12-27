@@ -97,20 +97,19 @@ const MAPS = [
     shotVideos: ['WN65IErmg9M', 'fXhdGWyCMT4'],
     players: null,
     version: 'Minecraft 基岩版（Bedrock）',
-    versionNote: '需自行安裝模組與材質包，詳見下載前限制',
+    versionNote: '不需另外下載模組或材質包，下載地圖即可遊玩',
     date: '2026-05-20',
     release: '2026-05-20',
     releaseLabel: '最新作品',
     short:
-      '木偶故事的新章節。延續前作的選擇機制，氣氛更壓迫、機關更刁鑽。提供中文版與英文版兩種下載，需要的模組與材質包可於 CurseForge 地圖頁面取得。',
+      '木偶故事的新章節。延續前作的選擇機制，氣氛更壓迫、機關更刁鑽。提供中文版與英文版兩種下載，不需另外下載其他檔案，下載後直接開玩。',
     brief: '木偶續作：更壓迫的恐怖解謎冒險，中英雙版本。',
     restrictions: [
       '限基岩版（Bedrock 版）遊玩',
-      '需要自行安裝模組與材質包（可於 CurseForge 地圖頁面取得）',
+      '不需另外下載模組或材質包，下載地圖即可遊玩',
       '音樂含版權，且為線上公開音樂，如有任何違規行為將會被下架，製作遊戲影片時要小心',
       '你的選擇將決定劇情的走向，但這個決定不一定是錯誤的',
     ],
-    dlWarning: '一定要下載另外三個重要的材質／資源包，地圖才能正常運作（材質包同樣收錄於 Google 雲端硬碟，兩邊都拿得到）',
     downloads: [
       { label: '下載中文版', hint: 'Google 雲端硬碟', url: 'https://drive.google.com/drive/folders/1GtEvc5Ser_s6KGm1ohbwH794YinBdsTy' },
       { label: '下載英文版', hint: 'Google 雲端硬碟', url: 'https://drive.google.com/drive/folders/1xjM_NUtJ4tfGRP2TLAeyHk260HJhwTkn' },
