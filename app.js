@@ -59,8 +59,8 @@ const MAPS = [
     trailerVideo: 'mfGRSfnnWzY',
     shotVideos: [],
     players: null,
-    version: 'Minecraft 基岩版（Bedrock）',
-    versionNote: '不需安裝額外模組或材質包',
+    version: 'Bedrock 1.21.50+',
+    versionNote: null,
     date: '2025-11-15',
     release: '2025-11-15',
     releaseLabel: '系列第一代',
@@ -130,7 +130,7 @@ const MAPS = [
     trailerVideo: null,
     shotVideos: [],
     players: null,
-    version: null,
+    version: 'Bedrock（版本未定）',
     versionNote: null,
     date: null,
     release: null,
@@ -499,7 +499,7 @@ function renderDetail(map) {
     </div>
     <div class="facts">
       ${factHtml('發布日期', I.calendar, map.date)}
-      ${factHtml('支援版本', I.cube, map.version ? map.version + (map.versionNote ? '・' + map.versionNote : '') : null)}
+      ${factHtml('支援版本', I.cube, map.version)}
       ${factHtml('玩法類型', I.gamepad, map.types.join('・'))}
       ${factHtml('作品狀態', I.calendar, map.releaseLabel)}
     </div>
@@ -741,7 +741,7 @@ document.addEventListener('click', (e) => {
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', String(on));
     });
-    ['maps', 'resource-packs', 'addons'].forEach((v) => { const el = document.getElementById('view-' + v); if (el) el.hidden = view !== v; });
+    ['maps', 'resource-packs', 'addons'].forEach((v) => { const el = document.getElementById('view-' + v); if (el) el.hidden = view === 'all' ? v !== 'maps' : view !== v; });
     return;
   }
 
@@ -776,7 +776,7 @@ let lang = localStorage.getItem(LANG_KEY) || 'zh';
 const I18N = {
   '壽司地圖集': 'Sushi Map Collection',
   '訂閱壽司': 'Subscribe',
-  '地圖列表': 'Maps',
+  '地圖列表': 'Maps', '全部': 'All', '作品類型': 'Type', '地圖': 'Map', 'Bedrock（版本未定）': 'Bedrock (version TBD)',
   '最新預告': 'Latest Trailers',
   '實況區': 'Live',
   '下載此地圖': 'Download this map',
