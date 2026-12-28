@@ -96,8 +96,8 @@ const MAPS = [
     trailerVideo: 'DM1ol-3L7VY',
     shotVideos: ['WN65IErmg9M', 'fXhdGWyCMT4'],
     players: null,
-    version: 'Minecraft 基岩版（Bedrock）',
-    versionNote: '不需另外下載模組或材質包，下載地圖即可遊玩',
+    version: 'Bedrock 26.30+',
+    versionNote: null,
     date: '2026-05-20',
     release: '2026-05-20',
     releaseLabel: '最新作品',
@@ -342,7 +342,7 @@ function renderHome() {
     <div class="section-head">
       <h2 class="section-title" id="home-switch-title">作品內容</h2>
       <div class="home-switch" role="tablist" aria-label="選擇內容類型">
-        <button class="home-switch-btn active" role="tab" aria-selected="true" data-home-view="maps">${I.cube} 地圖</button>
+        <button class="home-switch-btn active" role="tab" aria-selected="true" data-home-view="all">${I.sparkle} 全部</button>          <button class="home-switch-btn" role="tab" aria-selected="false" data-home-view="maps">${I.cube} 地圖</button>
 <button class="home-switch-btn" type="button" role="tab" aria-selected="false" data-home-view="resource-packs">${I.cube}材質包</button><button class="home-switch-btn" type="button" role="tab" aria-selected="false" data-home-view="addons">${I.gamepad}模組包</button>
       </div>
     </div>
