@@ -65,7 +65,7 @@ const MAPS = [
     release: '2025-11-15',
     releaseLabel: '系列第一代',
     short:
-      '被不明力量操控的木偶、逐漸扭曲的房間——你的選擇會決定劇情走向，但決定不一定錯。不用安裝任何模組或材質包，下載後直接開玩。',
+      '在一個小鎮，因為發生了什麼事情，父親 Edward 為了執念，誤用了古代禁術，把靈魂拉到木偶裡。主角 Roy 半夜醒來發現父親沒有回家，他走進父親的房間，掉進從未見過的密室，有一本日記——而工廠裡的木偶，正在等你。你的選擇將決定劇情走向，但這個決定不一定是錯誤的。',
     brief: '選擇將決定劇情走向的恐怖解謎地圖。',
     restrictions: [
       '限基岩版（Bedrock 版）遊玩',
@@ -102,7 +102,7 @@ const MAPS = [
     release: '2026-05-20',
     releaseLabel: '最新作品',
     short:
-      '木偶故事的新章節。延續前作的選擇機制，氣氛更壓迫、機關更刁鑽。提供中文版與英文版兩種下載，不需另外下載其他檔案，下載後直接開玩。',
+      '繼 Roy 的故事開始一週後，累積多年的失蹤案重新被翻出，你是記者 Thomas 被派來調查這座小鎮。他在廢棄的房子裡找到線索——一把圖書館鑰匙，然而他沒想到這場悲劇，原來從一開始就和他的家族有關，這段黑暗的歷史和詭異的事件將逐漸浮現。為了完成調查並揭開真相，你必須搜尋地圖的每個角落，找到 4 本隱藏的書籍和 2 盤遺失的 VHS 錄影帶。或許最重要的東西是一把鑰匙——先找到那把鑰匙。',
     brief: '木偶續作：更壓迫的恐怖解謎冒險，中英雙版本。',
     restrictions: [
       '限基岩版（Bedrock 版）遊玩',
@@ -235,6 +235,7 @@ function cardHtml(map) {
         </div>
       </div>
       <div class="tag-row">${tagChips(map)}</div>
+      <p class="map-card-desc">${esc(map.short)}</p>
       <div class="card-meta">
         <p class="meta-line">${I.cube}<span><span class="meta-label">版本</span> ${version}</span></p>
         <p class="meta-line">${I.alert}<span><span class="meta-label">限制</span> ${restrictBrief}</span></p>
@@ -515,6 +516,7 @@ function renderDetail(map) {
         <p class="detail-desc">${esc(map.short)}</p>
       </section>
       ${trailerHtml(map)}
+      ${map.trailerVideo ? `<section class="panel" aria-label="遊戲截圖"><h2 class="panel-title">${I.imageMissing} 遊戲截圖</h2><div class="shot-grid">${[1,2,3].map(n=>`<span class="shot"><img src="https://i.ytimg.com/vi/${map.trailerVideo}/${n}.jpg" alt="${esc(map.name)} 遊戲截圖 ${n}" loading="lazy" /></span>`).join('')}</div></section>` : ''}
       ${
         map.youtubers.length
           ? `<section class="panel" aria-label="YouTuber 實況紀錄">
