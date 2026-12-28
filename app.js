@@ -103,7 +103,7 @@ const MAPS = [
     releaseLabel: '最新作品',
     short:
       '繼 Roy 的故事開始一週後，累積多年的失蹤案重新被翻出，你是記者 Thomas 被派來調查這座小鎮。他在廢棄的房子裡找到線索——一把圖書館鑰匙，然而他沒想到這場悲劇，原來從一開始就和他的家族有關，這段黑暗的歷史和詭異的事件將逐漸浮現。為了完成調查並揭開真相，你必須搜尋地圖的每個角落，找到 4 本隱藏的書籍和 2 盤遺失的 VHS 錄影帶。或許最重要的東西是一把鑰匙——先找到那把鑰匙。',
-    brief: '木偶續作：更壓迫的恐怖解謎冒險，中英雙版本。',
+    brief: '木偶續作：更壓迫的恐怖解謎冒險。',
     restrictions: [
       '限基岩版（Bedrock 版）遊玩',
       '不需另外下載模組或材質包，下載地圖即可遊玩',
@@ -775,3 +775,79 @@ document.addEventListener(
 /* ---------- Boot ---------- */
 window.addEventListener('hashchange', render);
 render();
+
+/* ---------- i18n：中英文切換 ---------- */
+const LANG_KEY = 'sushi-lang';
+let lang = localStorage.getItem(LANG_KEY) || 'zh';
+const I18N = {
+  '壽司地圖集': 'Sushi Map Collection',
+  '訂閱壽司': 'Subscribe',
+  '地圖列表': 'Maps',
+  '最新預告': 'Latest Trailers',
+  '實況區': 'Live',
+  '下載此地圖': 'Download this map',
+  'YouTube 頻道': 'YouTube Channel',
+  '主題模式': 'Theme',
+  '預設模式': 'Default',
+  '黑暗模式': 'Dark',
+  '查看詳情': 'View details',
+  '查看地圖': 'View maps',
+  '官方預告': 'Official Trailer',
+  '遊戲截圖': 'Screenshots',
+  '誰玩過這張地圖': 'Who played this map',
+  '玩法說明': 'How to play',
+  '下載': 'Download',
+  '發布日期': 'Release date',
+  '製作中': 'In development',
+  '最新作品': 'Latest',
+  '系列第一代': 'Series Part 1',
+  '恐怖': 'Horror',
+  '解謎': 'Puzzle',
+  '冒險': 'Adventure',
+  '在一個小鎮，因為發生了什麼事情，父親 Edward 為了執念，誤用了古代禁術，把靈魂拉到木偶裡。主角 Roy 半夜醒來發現父親沒有回家，他走進父親的房間，掉進從未見過的密室，有一本日記——而工廠裡的木偶，正在等你。你的選擇將決定劇情走向，但這個決定不一定是錯的。': 'In a small town, something happened. Driven by obsession, father Edward misused an ancient forbidden art and pulled a soul into a puppet. Roy wakes in the middle of the night to find his father has not come home. He enters his father\'s room, falls into a hidden chamber he has never seen, and finds a diary — while the puppets in the factory are waiting for you. Your choices will decide where the story goes, but that decision is not necessarily wrong.',
+  '繼 Roy 的故事開始一週後，累積多年的失蹤案重新被翻出，你是記者 Thomas 被派來調查這座小鎮。他在廢棄的房子裡找到線索——一把圖書館鑰匙，然而他沒想到這場悲劇，原來從一開始就和他的家族有關，這段黑暗的歷史和詭異的事件將逐漸浮現。為了完成調查並揭開真相，你必須搜尋地圖的每個角落，找到 4 本隱藏的書籍和 2 盤遺失的 VHS 錄影帶。或許最重要的東西是一把鑰匙——先找到那把鑰匙吧。': 'One week after Roy\'s story begins, missing-person cases from years ago resurface. You are journalist Thomas, sent to investigate this town. In an abandoned house you find a clue — a library key — but you never expected this tragedy to be tied to your own family from the very beginning. This dark history and its eerie events will gradually come to light. To complete the investigation and reveal the truth, search every corner of the map for 4 hidden books and 2 lost VHS tapes. Perhaps the most important thing is a key — find that key first.',
+  '全新製作中的恐怖冒險地圖。題材與玩法還在規劃階段，完成後會在這裡公開預告與下載資訊。': 'A brand-new horror adventure map in development. Its theme and gameplay are still being planned; trailers and download info will be published here when it is ready.'
+};
+const originalText = new WeakMap();
+let applyingLang = false;
+let langObserver = null;
+function applyLang() {
+  applyingLang = true;
+  if (langObserver) langObserver.disconnect();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((node) => {
+    if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+    const original = originalText.get(node);
+    const trimmed = original.trim();
+    if (lang === 'en' && I18N[trimmed]) {
+      node.nodeValue = original.replace(trimmed, I18N[trimmed]);
+    } else {
+      node.nodeValue = original;
+    }
+  });
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-TW';
+  document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === lang));
+  });
+  localStorage.setItem(LANG_KEY, lang);
+  if (langObserver) {
+    const app = document.getElementById('app');
+    if (app) langObserver.observe(app, { childList: true, subtree: true });
+  }
+  applyingLang = false;
+}
+document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    lang = btn.dataset.setLang;
+    applyLang();
+  });
+});
+let langTimer = null;
+langObserver = new MutationObserver(() => {
+  if (applyingLang) return;
+  clearTimeout(langTimer);
+  langTimer = setTimeout(applyLang, 50);
+});
+applyLang();
