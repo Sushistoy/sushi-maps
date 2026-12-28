@@ -200,7 +200,7 @@ function heroHtml() {
     </div>
     <div class="hero-content">
       <div class="container">
-        <span class="hero-kicker">${I.sparkle} 壽司的自製地圖集</span>
+         
         <h1 class="hero-title">在恐懼與謎團之間，找到你的下一張地圖</h1>
         <p class="hero-desc">基岩版恐怖・冒險・解謎自製地圖。看玩法、看版本、看限制，也看實況主怎麼玩——下載前一次判斷清楚。</p>
       </div>
@@ -340,19 +340,14 @@ function renderHome() {
   ${heroHtml()}
   <section class="trailer-section container" aria-labelledby="home-switch-title">
     <div class="section-head">
-      <h2 class="section-title" id="home-switch-title">精選內容</h2>
+      <h2 class="section-title" id="home-switch-title">作品內容</h2>
       <div class="home-switch" role="tablist" aria-label="選擇內容類型">
-        <button class="home-switch-btn active" role="tab" aria-selected="true" data-home-view="maps">${I.cube} 查看地圖</button>
-<button class="home-switch-btn" role="tab" aria-selected="false" data-home-view="trailers">${I.play} 觀看預告</button>
+        <button class="home-switch-btn active" role="tab" aria-selected="true" data-home-view="maps">${I.cube} 地圖</button>
+<button class="home-switch-btn" type="button" role="tab" aria-selected="false" data-home-view="resource-packs">${I.cube}材質包</button><button class="home-switch-btn" type="button" role="tab" aria-selected="false" data-home-view="addons">${I.gamepad}模組包</button>
       </div>
     </div>
 
-    <div class="home-view" id="view-trailers" role="tabpanel" aria-label="預告" hidden>
-      <p class="live-hint">點一下影片，直接在頁面上播放。</p>
-      <div class="trailer-grid">
-        ${MAPS.map(trailerCardHtml).join('')}
-      </div>
-    </div>
+    <div class="home-view" id="view-resource-packs" role="tabpanel" aria-label="材質包" hidden><p class="empty-state">尚無作品，敬請期待。</p></div><div class="home-view" id="view-addons" role="tabpanel" aria-label="模組包" hidden><p class="empty-state">尚無作品，敬請期待。</p></div>
 
     <div class="home-view" id="view-maps" role="tabpanel" aria-label="地圖">
       <div class="map-grid">${list.map(cardHtml).join('')}</div>
@@ -746,8 +741,7 @@ document.addEventListener('click', (e) => {
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', String(on));
     });
-    document.getElementById('view-trailers').hidden = view !== 'trailers';
-    document.getElementById('view-maps').hidden = view !== 'maps';
+    ['maps', 'resource-packs', 'addons'].forEach((v) => { const el = document.getElementById('view-' + v); if (el) el.hidden = view !== v; });
     return;
   }
 
@@ -791,7 +785,7 @@ const I18N = {
   '預設模式': 'Default',
   '黑暗模式': 'Dark',
   '查看詳情': 'View details',
-  '查看地圖': 'View maps',
+  '地圖': 'Maps', '材質包': 'Resource Packs', '模組包': 'Add-ons', '作品內容': 'Works', '尚無作品，敬請期待。': 'No works yet. Stay tuned.',
   '官方預告': 'Official Trailer',
   '遊戲截圖': 'Screenshots',
   '誰玩過這張地圖': 'Who played this map',
