@@ -501,7 +501,7 @@ function renderDetail(map) {
       ${factHtml('發布日期', I.calendar, map.date)}
       ${factHtml('支援版本', I.cube, map.version)}
       ${factHtml('玩法類型', I.gamepad, map.types.join('・'))}
-      ${factHtml('作品狀態', I.calendar, map.releaseLabel)}
+      ${factHtml('作品類型', I.calendar, '地圖')}
     </div>
   </div>
   <div class="container detail-body">
