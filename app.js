@@ -118,6 +118,7 @@ const MAPS = [
     ],
     pages: [
       { name: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/maps/the-puppet-2' },
+       { name: 'MCPEDL 地圖頁', url: 'https://mcpedl.com/the-puppet-2/' },
     ],
   },
   {
